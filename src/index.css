@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  @apply bg-brand-black text-white font-sans antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #f15a24;
+  color: #fff;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 bg-brand-orange text-white font-bold px-6 py-3.5 rounded-md transition-all duration-200 hover:bg-brand-orange-dark hover:shadow-lg hover:shadow-brand-orange/25 hover:-translate-y-0.5 active:translate-y-0;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 border-2 border-white/30 text-white font-semibold px-6 py-3.5 rounded-md transition-all duration-200 hover:border-brand-orange hover:text-brand-orange;
+}
+
+.container-x {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.section-pad {
+  @apply py-16 sm:py-20 lg:py-28;
+}
+
+.heading-xl {
+  @apply font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight;
+}
+
+.heading-lg {
+  @apply font-display text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight;
+}
+
+.heading-md {
+  @apply font-display text-2xl sm:text-3xl leading-tight;
+}
+
+.accent-bar {
+  @apply inline-block h-1.5 w-14 rounded-full bg-brand-orange;
+}
+
+/* Diagonal chevron page transition overlay */
+.chevron-panel {
+  position: fixed;
+  top: -10%;
+  height: 120%;
+  width: 14vw;
+  z-index: 90;
+  background: #f15a24;
+  transform: skewX(-12deg);
+  pointer-events: none;
+}
