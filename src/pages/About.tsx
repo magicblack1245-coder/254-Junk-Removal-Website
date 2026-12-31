@@ -1,12 +1,11 @@
 import { Phone, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BUSINESS, SERVICES } from '@/lib/site';
+import FaqSection from '@/components/FaqSection';
+import Accent from '@/components/Accent';
 import PageHero from '@/components/PageHero';
 import CtaBanner from '@/components/CtaBanner';
-import FaqAccordion from '@/components/FaqAccordion';
-import FaqSchema from '@/components/FaqSchema';
 import { RevealGroup, ParallaxBg } from '@/components/ScrollFx';
-import { FAQS } from '@/lib/site';
 
 export default function About() {
   return (
@@ -22,7 +21,7 @@ export default function About() {
         <RevealGroup className="container-x grid items-center gap-12 lg:grid-cols-2">
           <div data-reveal>
             <span className="accent-bar" />
-            <h2 className="heading-lg mt-5">Who We Are</h2>
+            <h2 className="heading-lg mt-5"><Accent>Who We Are</Accent></h2>
             <div className="mt-6 space-y-4 text-white/70">
               <p>
                 254 Junk Removal is a junk removal and hauling service serving {BUSINESS.serviceArea}.
@@ -49,7 +48,7 @@ export default function About() {
               src="/images/about-mattresses.jpg"
               alt="Truck loaded with unwanted mattresses and household items for hauling"
               loading="lazy"
-              className="w-full rounded-2xl border border-white/10 object-cover shadow-2xl shadow-black/50"
+              className="w-full rounded-[1.75rem] border border-white/10 object-cover shadow-2xl shadow-black/50"
             />
           </div>
         </RevealGroup>
@@ -59,7 +58,7 @@ export default function About() {
         <RevealGroup className="container-x">
           <div data-reveal className="mx-auto max-w-3xl text-center">
             <span className="accent-bar" />
-            <h2 className="heading-lg mt-5">Making Space for What Matters</h2>
+            <h2 className="heading-lg mt-5"><Accent>Making Space for What Matters</Accent></h2>
             <p className="mt-5 text-white/75 sm:text-lg">
               Whether you're clearing out unwanted belongings, removing old furniture, or cleaning up a
               property, 254 Junk Removal helps make the process of reclaiming your space easier.
@@ -82,7 +81,7 @@ export default function About() {
         <RevealGroup className="container-x grid gap-12 lg:grid-cols-2">
           <div data-reveal>
             <span className="accent-bar" />
-            <h2 className="heading-lg mt-5">Our Service Area</h2>
+            <h2 className="heading-lg mt-5"><Accent>Our Service Area</Accent></h2>
             <p className="mt-4 text-white/70">
               We proudly serve customers throughout {BUSINESS.serviceArea}. From residential homes to
               rental properties and job sites, our team brings reliable hauling to communities across
@@ -101,24 +100,13 @@ export default function About() {
               src="/images/residential-florida.jpg"
               alt="Residential neighborhood in Central Florida served by 254 Junk Removal"
               loading="lazy"
-              className="w-full rounded-2xl border border-white/10 object-cover shadow-2xl shadow-black/50"
+              className="w-full rounded-[1.75rem] border border-white/10 object-cover shadow-2xl shadow-black/50"
             />
           </div>
         </RevealGroup>
       </section>
 
-      <section className="section-pad bg-brand-charcoal">
-        <div className="container-x">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="accent-bar" />
-            <h2 className="heading-lg mt-5">Frequently Asked Questions</h2>
-          </div>
-          <div className="mx-auto mt-10 max-w-3xl">
-            <FaqSchema items={FAQS} />
-            <FaqAccordion items={FAQS} />
-          </div>
-        </div>
-      </section>
+      <FaqSection />
 
       <CtaBanner />
     </>

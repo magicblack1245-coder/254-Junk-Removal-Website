@@ -6,6 +6,21 @@ import Logo from './Logo';
 export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-brand-charcoal">
+      <div aria-hidden="true" className="relative flex h-56 items-end justify-center overflow-hidden sm:h-80 lg:h-96">
+        <img
+          src="/images/work-truck-sunset.jpg"
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover opacity-50"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-brand-black" />
+        <p
+          className="relative whitespace-nowrap font-display text-[17vw] font-black leading-[0.8] tracking-tighter text-white xl:text-[14rem]"
+          style={{ fontStretch: '75%' }}
+        >
+          254 JUNK
+        </p>
+      </div>
       <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:py-16">
         <div>
           <Logo className="h-12 w-auto" />

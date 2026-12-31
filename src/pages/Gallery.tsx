@@ -157,7 +157,7 @@ function Lightbox({
         <img
           src={item.src}
           alt={item.alt}
-          className="max-h-[80vh] w-auto rounded-xl object-contain"
+          className="max-h-[80vh] w-auto rounded-[1.5rem] object-contain"
         />
         <figcaption className="mt-3 text-center text-sm text-white/70">{item.alt}</figcaption>
       </figure>
@@ -167,7 +167,7 @@ function Lightbox({
 
 function BeforeAfter({ before, after, alt }: { before: string; after: string; alt: string }) {
   return (
-    <div className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10">
+    <div className="group relative aspect-[4/3] overflow-hidden rounded-[1.5rem] border border-white/10">
       <img
         src={before}
         alt={`${alt} — before`}
@@ -233,7 +233,7 @@ export default function Gallery() {
                 <button
                   type="button"
                   onClick={() => setLightbox(i)}
-                  className="block w-full overflow-hidden rounded-xl border border-white/10 transition-all hover:border-brand-orange/60"
+                  className="block w-full overflow-hidden rounded-[1.5rem] border border-white/10 transition-all hover:border-brand-orange/60"
                   aria-label={`Open image: ${item.alt}`}
                 >
                   {item.beforeAfter ? (

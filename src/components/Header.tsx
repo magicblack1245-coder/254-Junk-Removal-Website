@@ -45,38 +45,46 @@ export default function Header() {
           : 'bg-gradient-to-b from-black/70 to-transparent'
       }`}
     >
-      <div className="container-x flex h-16 items-center justify-between gap-4 py-3 sm:h-20">
-        <Link to="/" aria-label="254 Junk Removal — Home" className="shrink-0">
-          <Logo className="h-11 w-auto sm:h-12" />
-        </Link>
-
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+      <div className="container-x flex h-16 items-center justify-between gap-4 sm:h-20 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <nav className="hidden items-center lg:flex" aria-label="Main navigation">
           {NAV_LINKS.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
-                `rounded-md px-4 py-2 text-sm font-semibold uppercase tracking-wide transition-colors ${
-                  isActive ? 'text-brand-orange' : 'text-white/85 hover:text-brand-orange'
+                `rounded-full px-3 py-2 text-sm font-medium transition-colors xl:px-4 ${
+                  isActive ? 'bg-white/10 text-brand-orange' : 'text-white/85 hover:text-brand-orange'
                 }`
               }
             >
               {link.label}
             </NavLink>
           ))}
-          <Link
-            to="/contact"
-            className="ml-3 rounded-md bg-brand-orange px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition-all hover:-translate-y-0.5 hover:bg-brand-orange-dark hover:shadow-lg hover:shadow-brand-orange/25"
+        </nav>
+
+        <Link to="/" aria-label="254 Junk Removal — Home" className="shrink-0">
+          <Logo className="h-10 w-auto sm:h-12" />
+        </Link>
+
+        <div className="hidden items-center justify-end gap-3 lg:flex">
+          <a
+            href={BUSINESS.phoneHref}
+            aria-label={`Call ${BUSINESS.phone}`}
+            className="flex h-11 items-center gap-2 rounded-full border border-white/20 px-3.5 text-sm font-semibold transition-colors hover:border-brand-orange hover:text-brand-orange"
           >
+            <Phone className="h-4 w-4" />
+            <span className="hidden xl:inline">{BUSINESS.phone}</span>
+          </a>
+          <Link to="/contact" className="btn-primary h-11 px-5 py-0 text-sm">
             Get a Free Quote
           </Link>
-        </nav>
+        </div>
 
         <div className="flex items-center gap-2 lg:hidden">
           <a
             href={BUSINESS.phoneHref}
             aria-label={`Call ${BUSINESS.phone}`}
-            className="flex items-center gap-2 rounded-md bg-brand-orange px-3.5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-orange-dark"
+            className="flex items-center gap-2 rounded-full bg-brand-orange px-3.5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-orange-dark"
           >
             <Phone className="h-4 w-4" />
             <span className="hidden sm:inline">Call Now</span>
@@ -87,7 +95,7 @@ export default function Header() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="rounded-md border border-white/20 p-2.5 text-white transition-colors hover:border-brand-orange hover:text-brand-orange"
+            className="rounded-full border border-white/20 p-2.5 text-white transition-colors hover:border-brand-orange hover:text-brand-orange"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

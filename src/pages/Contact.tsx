@@ -1,11 +1,10 @@
 import { useRef, useState } from 'react';
 import { Phone, MapPin, Upload, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { BUSINESS, SERVICES } from '@/lib/site';
+import FaqSection from '@/components/FaqSection';
+import Accent from '@/components/Accent';
 import PageHero from '@/components/PageHero';
-import FaqAccordion from '@/components/FaqAccordion';
-import FaqSchema from '@/components/FaqSchema';
 import { RevealGroup } from '@/components/ScrollFx';
-import { FAQS } from '@/lib/site';
 
 interface FormState {
   fullName: string;
@@ -94,7 +93,7 @@ export default function Contact() {
   };
 
   const inputCls = (hasError?: string) =>
-    `w-full rounded-lg border bg-brand-black px-4 py-3 text-white placeholder:text-white/35 outline-none transition-colors focus:border-brand-orange ${
+    `w-full rounded-2xl border bg-brand-black px-4 py-3 text-white placeholder:text-white/35 outline-none transition-colors focus:border-brand-orange ${
       hasError ? 'border-red-500' : 'border-white/15'
     }`;
 
@@ -112,7 +111,7 @@ export default function Contact() {
           {/* Contact info */}
           <div data-reveal className="lg:col-span-2">
             <span className="accent-bar" />
-            <h2 className="heading-md mt-5">Get In Touch</h2>
+            <h2 className="heading-md mt-5"><Accent>Get In Touch</Accent></h2>
             <p className="mt-4 text-white/70">
               The fastest way to get started is a quick phone call. Prefer to write? Fill out the quote
               request form and we'll follow up with next steps.
@@ -121,7 +120,7 @@ export default function Contact() {
             <div className="mt-8 space-y-5">
               <a
                 href={BUSINESS.phoneHref}
-                className="flex items-center gap-4 rounded-xl border border-brand-orange/40 bg-brand-orange/10 p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-orange/20"
+                className="flex items-center gap-4 rounded-[1.5rem] border border-brand-orange/40 bg-brand-orange/10 p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-orange/20"
               >
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-orange">
                   <Phone className="h-5 w-5 text-white" />
@@ -134,7 +133,7 @@ export default function Contact() {
                 </span>
               </a>
 
-              <div className="flex items-start gap-4 rounded-xl border border-white/10 bg-brand-charcoal p-5">
+              <div className="flex items-start gap-4 rounded-[1.5rem] border border-white/10 bg-brand-charcoal p-5">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-charcoal ring-1 ring-white/15">
                   <MapPin className="h-5 w-5 text-brand-orange" />
                 </span>
@@ -151,7 +150,7 @@ export default function Contact() {
             </div>
 
             {/* Service area map */}
-            <div className="mt-8 overflow-hidden rounded-xl border border-white/10">
+            <div className="mt-8 overflow-hidden rounded-[1.5rem] border border-white/10">
               <iframe
                 title="Service area map — North-Central and West-Central Florida"
                 src="https://www.google.com/maps?q=North+Central+Florida&z=7&output=embed"
@@ -166,11 +165,11 @@ export default function Contact() {
 
           {/* Quote form */}
           <div data-reveal className="lg:col-span-3">
-            <div className="rounded-2xl border border-white/10 bg-brand-charcoal p-6 sm:p-9">
+            <div className="panel p-6 sm:p-9">
               {status === 'success' ? (
                 <div className="flex flex-col items-center py-14 text-center">
                   <CheckCircle2 className="h-16 w-16 text-brand-orange" />
-                  <h2 className="heading-md mt-6">Quote Request Received!</h2>
+                  <h2 className="heading-md mt-6"><Accent>Quote Request Received!</Accent></h2>
                   <p className="mt-3 max-w-md text-white/70">
                     Thank you for reaching out. We've received your request and will be in touch
                     shortly to discuss your project. Need something removed urgently? Call{' '}
@@ -189,7 +188,7 @@ export default function Contact() {
                 </div>
               ) : (
                 <form onSubmit={onSubmit} noValidate>
-                  <h2 className="heading-md">Request a Free Quote</h2>
+                  <h2 className="heading-md"><Accent>Request a Free Quote</Accent></h2>
                   <p className="mt-2 text-sm text-white/60">
                     Fill out the form below and we'll connect with you about your project.
                   </p>
@@ -342,7 +341,7 @@ export default function Contact() {
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="photos"
-                        className="flex cursor-pointer items-center justify-center gap-3 rounded-lg border-2 border-dashed border-white/20 px-4 py-6 text-sm text-white/60 transition-colors hover:border-brand-orange hover:text-brand-orange"
+                        className="flex cursor-pointer items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-white/20 px-4 py-6 text-sm text-white/60 transition-colors hover:border-brand-orange hover:text-brand-orange"
                       >
                         <Upload className="h-5 w-5" />
                         Optional: Add photos of the items to remove
@@ -352,7 +351,7 @@ export default function Contact() {
                   </div>
 
                   {status === 'error' && (
-                    <div className="mt-6 flex items-start gap-3 rounded-lg border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-300">
+                    <div className="mt-6 flex items-start gap-3 rounded-2xl border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-300">
                       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                       We couldn't submit your request right now. Please try again, or call us directly at{' '}
                       <a href={BUSINESS.phoneHref} className="font-bold underline">
@@ -383,18 +382,7 @@ export default function Contact() {
         </RevealGroup>
       </section>
 
-      <section className="section-pad bg-brand-charcoal">
-        <div className="container-x">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="accent-bar" />
-            <h2 className="heading-lg mt-5">Frequently Asked Questions</h2>
-          </div>
-          <div className="mx-auto mt-10 max-w-3xl">
-            <FaqSchema items={FAQS} />
-            <FaqAccordion items={FAQS} />
-          </div>
-        </div>
-      </section>
+      <FaqSection />
     </>
   );
 }
