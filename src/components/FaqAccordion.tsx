@@ -6,7 +6,7 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-brand-charcoal">
+    <div className="panel divide-y divide-white/10 overflow-hidden">
       {items.map((item, i) => {
         const open = openIndex === i;
         return (

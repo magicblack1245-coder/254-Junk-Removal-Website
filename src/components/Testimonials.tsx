@@ -1,5 +1,6 @@
 import { Star, Quote } from 'lucide-react';
 import { RevealGroup } from './ScrollFx';
+import Accent from './Accent';
 
 const TESTIMONIALS = [
   {
@@ -30,10 +31,14 @@ export default function Testimonials() {
   return (
     <section className="section-pad bg-brand-black">
       <RevealGroup className="container-x">
-        <div data-reveal className="mx-auto max-w-2xl text-center">
+        <div data-reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
           <span className="accent-bar" />
-          <h2 className="heading-lg mt-5">What Customers Say</h2>
-          <p className="mt-4 text-white/70">
+          <h2 className="heading-lg mt-4">
+              <Accent>What Customers Say</Accent>
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm text-white/70">
             Feedback from property owners we have helped across Central Florida.
           </p>
         </div>
@@ -42,7 +47,7 @@ export default function Testimonials() {
             <figure
               key={t.name}
               data-reveal
-              className="relative flex flex-col rounded-2xl border border-white/10 bg-brand-charcoal p-7 transition-all duration-300 hover:-translate-y-1 hover:border-brand-orange/50 hover:shadow-xl hover:shadow-brand-orange/10"
+              className="relative flex flex-col panel p-7 transition-all duration-300 hover:-translate-y-1 hover:border-brand-orange/50 hover:shadow-xl hover:shadow-brand-orange/10"
             >
               <Quote className="h-8 w-8 text-brand-orange/40" />
               <div className="mt-4 flex gap-0.5" aria-label="5 out of 5 stars">

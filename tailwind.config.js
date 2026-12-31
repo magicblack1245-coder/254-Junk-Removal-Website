@@ -13,7 +13,8 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Archivo Black"', 'Arial Black', 'sans-serif'],
+        display: ['"Archivo"', 'Arial Black', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
         sans: ['"Inter"', 'system-ui', 'sans-serif'],
       },
     },

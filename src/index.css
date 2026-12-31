@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -32,11 +32,11 @@ body {
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 bg-brand-orange text-white font-bold px-6 py-3.5 rounded-md transition-all duration-200 hover:bg-brand-orange-dark hover:shadow-lg hover:shadow-brand-orange/25 hover:-translate-y-0.5 active:translate-y-0;
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-orange px-7 py-3.5 font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-orange-dark hover:shadow-lg hover:shadow-brand-orange/25 active:translate-y-0;
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 border-2 border-white/30 text-white font-semibold px-6 py-3.5 rounded-md transition-all duration-200 hover:border-brand-orange hover:text-brand-orange;
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-3.5 font-semibold text-white transition-all duration-200 hover:border-brand-orange hover:text-brand-orange;
 }
 
 .container-x {
@@ -44,23 +44,38 @@ body {
 }
 
 .section-pad {
-  @apply py-16 sm:py-20 lg:py-28;
+  @apply py-14 sm:py-20 lg:py-24;
+}
+
+.heading-xl,
+.heading-lg,
+.heading-md {
+  @apply font-display font-extrabold;
+  font-stretch: 115%;
 }
 
 .heading-xl {
-  @apply font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight;
+  @apply text-4xl leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl;
 }
 
 .heading-lg {
-  @apply font-display text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight;
+  @apply text-3xl leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl;
 }
 
 .heading-md {
-  @apply font-display text-2xl sm:text-3xl leading-tight;
+  @apply text-xl leading-tight sm:text-2xl;
 }
 
 .accent-bar {
-  @apply inline-block h-1.5 w-14 rounded-full bg-brand-orange;
+  @apply inline-block h-2.5 w-10 rounded-full bg-brand-orange;
+}
+
+.panel {
+  @apply rounded-[1.75rem] border border-white/10 bg-brand-charcoal;
+}
+
+.round-arrow {
+  @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-orange text-white transition-transform duration-300 group-hover:-rotate-45;
 }
 
 /* Diagonal chevron page transition overlay */

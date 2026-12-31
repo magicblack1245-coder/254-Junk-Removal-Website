@@ -6,57 +6,8 @@ import { BUSINESS, SERVICES } from '@/lib/site';
 import { RevealGroup, ParallaxBg } from '@/components/ScrollFx';
 import CtaBanner from '@/components/CtaBanner';
 import Testimonials from '@/components/Testimonials';
-import FaqAccordion from '@/components/FaqAccordion';
-import FaqSchema from '@/components/FaqSchema';
-import { FAQS } from '@/lib/site';
-
-function HeroOrbit() {
-  const wrapRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = wrapRef.current;
-    if (!el) return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mq.matches) return;
-
-    const tl = gsap.timeline({ repeat: -1, defaults: { ease: 'none' } });
-    tl.to(el, { rotation: 360, duration: 45 });
-
-    const ctx = gsap.context(() => {
-      gsap.to('[data-orbit-ring]', { scale: 1.04, duration: 3, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-      gsap.to('[data-orbit-dot]', { opacity: 0.4, duration: 1.6, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: 0.3 });
-    }, el);
-
-    return () => {
-      tl.kill();
-      ctx.revert();
-    };
-  }, []);
-
-  return (
-    <div ref={wrapRef} className="pointer-events-none absolute inset-0" aria-hidden="true">
-      <div
-        data-orbit-ring
-        className="absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-orange/25 sm:h-[680px] sm:w-[680px]"
-      />
-      <div
-        data-orbit-ring
-        className="absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10 sm:h-[460px] sm:w-[460px]"
-      />
-      {[0, 90, 180, 270].map((deg, i) => (
-        <div
-          key={deg}
-          data-orbit-dot
-          className="absolute left-1/2 top-1/2 h-[340px] w-[340px] sm:h-[460px] sm:w-[460px]"
-          style={{ transform: `rotate(${deg}deg) translateX(50%)` }}
-        >
-          <span className="absolute left-full top-1/2 -ml-1.5 mt-[-6px] h-3 w-3 rounded-full bg-brand-orange" />
-          <span className="sr-only">{i}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
+import FaqSection from '@/components/FaqSection';
+import Accent from '@/components/Accent';
 
 function Hero() {
   const contentRef = useRef<HTMLDivElement>(null);
@@ -77,82 +28,109 @@ function Hero() {
   }, []);
 
   return (
-    <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-brand-black pt-28 pb-20">
-      <img
-        src="/images/hero-truck.jpg"
-        alt="Orange junk removal dump truck loaded with debris at a residential cleanup site"
-        className="absolute inset-0 h-full w-full object-cover opacity-40"
-        loading="eager"
-        fetchPriority="high"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-brand-black/85 via-brand-black/70 to-brand-black" />
-      <HeroOrbit />
-      <div ref={contentRef} className="container-x relative">
-        <div className="max-w-2xl">
-          <p data-hero-item className="inline-flex items-center gap-2 rounded-full border border-brand-orange/40 bg-brand-orange/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand-orange">
-            <MapPin className="h-3.5 w-3.5" />
-            Serving {BUSINESS.serviceArea}
-          </p>
-          <h1 data-hero-item className="heading-xl mt-6">
-            Reliable Junk Removal &amp; Hauling in{' '}
-            <span className="text-brand-orange">Central Florida</span>
-          </h1>
-          <p data-hero-item className="mt-6 text-base leading-relaxed text-white/75 sm:text-lg">
-            From unwanted furniture and appliances to property cleanouts and debris removal, 254 Junk
-            Removal helps you clear unwanted items and reclaim your space.
-          </p>
-          <div data-hero-item className="mt-9 flex flex-col gap-4 sm:flex-row">
-            <a href={BUSINESS.phoneHref} className="btn-primary text-base">
+    <section className="relative overflow-hidden bg-brand-black pt-24 sm:pt-28">
+      <div ref={contentRef} className="container-x">
+        <h1
+          data-hero-item
+          className="heading-xl mx-auto max-w-6xl text-center uppercase sm:text-6xl lg:text-7xl"
+        >
+          Reliable Junk Removal &amp; Hauling in{' '}
+          <span className="text-brand-orange">Central Florida</span>
+        </h1>
+
+        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1fr_1.7fr_1fr]">
+          <div data-hero-item className="order-2 lg:order-1">
+            <p className="inline-flex items-center gap-2 rounded-3xl border border-brand-orange/40 bg-brand-orange/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-brand-orange">
+              <MapPin className="h-4 w-4 shrink-0" />
+              Serving {BUSINESS.serviceArea}
+            </p>
+            <p className="mt-5 text-base leading-relaxed text-white/75">
+              From unwanted furniture and appliances to property cleanouts and debris removal, 254
+              Junk Removal helps you clear unwanted items and reclaim your space.
+            </p>
+          </div>
+
+          <div data-hero-item className="relative order-1 lg:order-2">
+            <div className="absolute inset-x-0 -top-2 bottom-10 rounded-t-[14rem] bg-brand-orange" aria-hidden="true" />
+            <img
+              src="/images/hero-truck.jpg"
+              alt="Orange junk removal dump truck loaded with debris at a residential cleanup site"
+              className="relative mx-auto mt-6 h-72 w-[88%] rounded-b-[2rem] rounded-t-[10rem] object-cover sm:h-[26rem]"
+              loading="eager"
+              fetchPriority="high"
+            />
+          </div>
+
+          <div data-hero-item className="order-3 flex flex-col gap-3">
+            <a href={BUSINESS.phoneHref} className="btn-primary px-4">
               <Phone className="h-4 w-4" />
               Call Now – {BUSINESS.phone}
             </a>
-            <Link to="/contact" className="btn-secondary text-base">
+            <Link to="/contact" className="btn-secondary px-4">
               Request a Free Quote
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       </div>
+
+      <ul className="container-x flex flex-wrap items-center justify-center gap-x-8 gap-y-3 py-8">
+        {SERVICES.map((s) => (
+          <li key={s.slug}>
+            <Link
+              to={`/services#${s.slug}`}
+              className="flex items-center gap-2 font-display text-sm font-extrabold uppercase transition-colors hover:text-brand-orange sm:text-base"
+            >
+              <span className="h-2 w-2 rounded-full bg-brand-orange" aria-hidden="true" />
+              {s.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
 function ServicesOverview() {
   return (
-    <section className="section-pad bg-brand-black">
+    <section className="section-pad border-t border-white/10 bg-brand-black">
       <RevealGroup className="container-x">
-        <div data-reveal className="mx-auto max-w-2xl text-center">
-          <span className="accent-bar" />
-          <h2 className="heading-lg mt-5">Our Services</h2>
-          <p className="mt-4 text-white/70">
+        <div data-reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <span className="accent-bar" />
+            <h2 className="heading-lg mt-4">
+              <Accent>Our Services</Accent>
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm text-white/70">
             Six services, one crew. Whatever needs to go, we handle the lifting, loading, and hauling.
           </p>
         </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s) => (
             <article
               key={s.slug}
               data-reveal
-              className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-brand-charcoal transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-orange/60 hover:shadow-2xl hover:shadow-brand-orange/10"
+              className="group relative flex min-h-[26rem] items-end overflow-hidden rounded-[1.75rem]"
             >
-              <div className="relative h-52 overflow-hidden">
-                <img
-                  src={s.image}
-                  alt={s.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent" />
-              </div>
-              <div className="flex flex-1 flex-col p-6">
+              <img
+                src={s.image}
+                alt={s.alt}
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/60 to-transparent" />
+              <div className="relative w-full p-6">
                 <h3 className="heading-md">{s.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-white/65">{s.short}</p>
+                <p className="mt-2 text-sm leading-relaxed text-white/75">{s.short}</p>
                 <Link
                   to={`/services#${s.slug}`}
-                  className="mt-5 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-brand-orange transition-all hover:gap-3"
+                  className="mt-4 flex items-center justify-between text-sm font-bold uppercase tracking-wide text-brand-orange"
                 >
                   Learn More
-                  <ArrowRight className="h-4 w-4" />
+                  <span className="round-arrow">
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
                 </Link>
               </div>
             </article>
@@ -174,38 +152,47 @@ const WHY_POINTS = [
 
 function WhyChooseUs() {
   return (
-    <ParallaxBg image="/images/hero-bg.jpg" className="section-pad">
-      <RevealGroup className="container-x grid items-center gap-12 lg:grid-cols-2">
-        <div data-reveal>
-          <span className="accent-bar" />
-          <h2 className="heading-lg mt-5">Why Choose 254 Junk Removal?</h2>
-          <p className="mt-4 text-white/70">
-            One call handles it all. We make it simple to clear out whatever is taking up your space,
-            with straightforward service and honest, customer-focused work.
-          </p>
-          <ul className="mt-8 space-y-4">
-            {WHY_POINTS.map((point) => (
-              <li key={point} className="flex items-start gap-3 text-white/85">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-orange" />
-                {point}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div data-reveal className="relative">
+    <>
+      <section className="bg-brand-black py-6">
+        <RevealGroup className="container-x">
+          <div className="panel px-5 py-14 text-center sm:px-10">
+            <div data-reveal className="mx-auto max-w-3xl">
+              <Handshake className="mx-auto h-8 w-8 text-brand-orange" />
+              <p className="mt-2 text-xs font-bold uppercase tracking-widest text-brand-orange">
+                Customer-Focused Service
+              </p>
+              <h2 className="heading-lg mt-4">
+                <Accent>Why Choose 254 Junk Removal?</Accent>
+              </h2>
+              <p className="mt-5 text-white/70">
+                One call handles it all. We make it simple to clear out whatever is taking up your
+                space, with straightforward service and honest, customer-focused work.
+              </p>
+            </div>
+            <ul className="mt-10 grid gap-3 text-left sm:grid-cols-2 lg:grid-cols-3">
+              {WHY_POINTS.map((point) => (
+                <li key={point} data-reveal className="rounded-2xl bg-brand-black p-5 text-sm font-semibold">
+                  <ShieldCheck className="mb-4 h-5 w-5 text-brand-orange" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </RevealGroup>
+      </section>
+
+      <ParallaxBg image="/images/hero-bg.jpg" className="section-pad">
+        <RevealGroup className="container-x flex justify-center">
           <img
+            data-reveal
             src="/images/residential-florida.jpg"
             alt="Residential property in Central Florida with a well-kept yard"
             loading="lazy"
-            className="w-full rounded-2xl border border-white/10 object-cover shadow-2xl shadow-black/50"
+            className="aspect-[4/5] w-full max-w-sm rounded-[2.5rem] border-4 border-white/80 object-cover shadow-2xl shadow-black/60"
           />
-          <div className="absolute -bottom-6 -left-6 hidden rounded-2xl bg-brand-orange p-6 shadow-xl sm:block">
-            <Handshake className="h-7 w-7 text-white" />
-            <p className="mt-2 font-display text-lg leading-tight">Customer-Focused Service</p>
-          </div>
-        </div>
-      </RevealGroup>
-    </ParallaxBg>
+        </RevealGroup>
+      </ParallaxBg>
+    </>
   );
 }
 
@@ -232,35 +219,35 @@ const HOW_IT_WORKS = [
 
 function HowItWorks() {
   return (
-    <section className="section-pad bg-brand-charcoal">
-      <RevealGroup className="container-x">
-        <div data-reveal className="mx-auto max-w-2xl text-center">
+    <section className="section-pad bg-brand-black">
+      <RevealGroup className="container-x grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+        <div data-reveal>
           <span className="accent-bar" />
-          <h2 className="heading-lg mt-5">How It Works</h2>
+          <h2
+            className="mt-5 font-display text-6xl font-black uppercase leading-[0.95] sm:text-7xl lg:text-8xl"
+            style={{ fontStretch: '65%' }}
+          >
+            <Accent>How It Works</Accent>
+          </h2>
           <p className="mt-4 text-white/70">Three simple steps to a cleaner space.</p>
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {HOW_IT_WORKS.map((step, i) => {
+        <ol className="space-y-4">
+          {HOW_IT_WORKS.map((step) => {
             const Icon = step.icon;
             return (
-              <div
-                key={step.step}
-                data-reveal
-                className="relative rounded-2xl border border-white/10 bg-brand-black p-8 transition-colors hover:border-brand-orange/50"
-              >
-                <span className="font-display text-5xl text-brand-orange/25">{step.step}</span>
-                <Icon className="mt-4 h-8 w-8 text-brand-orange" />
-                <h3 className="mt-4 text-xl font-bold">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/65">{step.text}</p>
-                {i < HOW_IT_WORKS.length - 1 && (
-                  <span className="absolute -right-3 top-1/2 hidden h-6 w-6 -translate-y-1/2 items-center justify-center md:flex">
-                    <ArrowRight className="h-5 w-5 text-brand-orange" />
-                  </span>
-                )}
-              </div>
+              <li key={step.step} data-reveal className="panel flex items-center gap-5 p-6 sm:p-8">
+                <span className="heading-lg text-brand-orange">{step.step}</span>
+                <div className="flex-1">
+                  <h3 className="heading-md">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/65">{step.text}</p>
+                </div>
+                <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-orange sm:flex">
+                  <Icon className="h-5 w-5" />
+                </span>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </RevealGroup>
     </section>
   );
@@ -279,36 +266,33 @@ function FeaturedWork() {
   return (
     <section className="section-pad bg-brand-black">
       <RevealGroup className="container-x">
-        <div data-reveal className="mx-auto max-w-2xl text-center">
-          <span className="accent-bar" />
-          <h2 className="heading-lg mt-5">Featured Work</h2>
-          <p className="mt-4 text-white/70">
+        <div data-reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <span className="accent-bar" />
+            <h2 className="heading-lg mt-4">
+              <Accent>Featured Work</Accent>
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm text-white/70">
             A look at the kind of jobs we take on every day across Central Florida.
           </p>
         </div>
-        <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-3">
-          {FEATURED_WORK.map((item, i) => (
-            <figure
-              key={item.src}
-              data-reveal
-              className={`group relative overflow-hidden rounded-xl border border-white/10 ${
-                i === 0 ? 'col-span-2 row-span-2' : ''
-              }`}
-            >
-              <img
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-                className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
-                  i === 0 ? 'aspect-square lg:aspect-auto lg:h-full' : 'aspect-[4/3]'
-                }`}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+          {FEATURED_WORK.map((item) => (
+            <figure key={item.src} data-reveal className="panel group p-2">
+              <div className="aspect-square overflow-hidden rounded-[1.4rem]">
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
             </figure>
           ))}
         </div>
-        <div data-reveal className="mt-8 text-center">
-          <Link to="/gallery" className="btn-secondary">
+        <div data-reveal className="mt-10 text-center">
+          <Link to="/gallery" className="btn-primary">
             View Full Gallery
             <ArrowRight className="h-4 w-4" />
           </Link>
@@ -328,18 +312,7 @@ export default function Home() {
       <HowItWorks />
       <Testimonials />
       <CtaBanner />
-      <section className="section-pad bg-brand-black">
-        <div className="container-x">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="accent-bar" />
-            <h2 className="heading-lg mt-5">Frequently Asked Questions</h2>
-          </div>
-          <div className="mx-auto mt-10 max-w-3xl">
-            <FaqSchema items={FAQS} />
-            <FaqAccordion items={FAQS} />
-          </div>
-        </div>
-      </section>
+      <FaqSection />
     </>
   );
 }

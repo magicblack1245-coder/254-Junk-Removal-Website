@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Phone } from 'lucide-react';
-import { BUSINESS, SERVICES, FAQS } from '@/lib/site';
+import { BUSINESS, SERVICES } from '@/lib/site';
+import FaqSection from '@/components/FaqSection';
+import Accent from '@/components/Accent';
 import PageHero from '@/components/PageHero';
 import CtaBanner from '@/components/CtaBanner';
-import FaqAccordion from '@/components/FaqAccordion';
-import FaqSchema from '@/components/FaqSchema';
 import { RevealGroup } from '@/components/ScrollFx';
 
 export default function Services() {
@@ -31,7 +31,7 @@ export default function Services() {
             >
               <div data-reveal>
                 <span className="accent-bar" />
-                <h2 className="heading-lg mt-5">{service.title}</h2>
+                <h2 className="heading-lg mt-5"><Accent>{service.title}</Accent></h2>
                 <p className="mt-5 text-white/70">{service.description}</p>
                 <ul className="mt-7 grid gap-3 sm:grid-cols-2">
                   {service.examples.map((ex) => (
@@ -57,7 +57,7 @@ export default function Services() {
                   src={service.image}
                   alt={service.alt}
                   loading="lazy"
-                  className="aspect-[4/3] w-full rounded-2xl border border-white/10 object-cover shadow-2xl shadow-black/50"
+                  className="aspect-[4/3] w-full rounded-[1.75rem] border border-white/10 object-cover shadow-2xl shadow-black/50"
                 />
               </div>
             </RevealGroup>
@@ -65,18 +65,7 @@ export default function Services() {
         ))}
       </section>
 
-      <section className="section-pad bg-brand-black">
-        <div className="container-x">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="accent-bar" />
-            <h2 className="heading-lg mt-5">Frequently Asked Questions</h2>
-          </div>
-          <div className="mx-auto mt-10 max-w-3xl">
-            <FaqSchema items={FAQS} />
-            <FaqAccordion items={FAQS} />
-          </div>
-        </div>
-      </section>
+      <FaqSection />
 
       <CtaBanner />
     </>
